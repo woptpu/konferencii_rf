@@ -1,0 +1,238 @@
+.admin-header {
+    margin-bottom: 1.25rem;
+}
+
+.admin-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.admin-links a, .admin-table a, .admin-detail + p a {
+    color: #1e40af;
+}
+
+.admin-links [aria-current] {
+    font-weight: 700;
+}
+
+.admin-workspace {
+    display: grid;
+    gap: 1rem;
+}
+
+.admin-content {
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    .admin-workspace {
+        grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .admin-workspace .admin-links {
+        flex-direction: column;
+    }
+}
+
+.admin-table {
+    overflow-x: auto;
+    border: 1px solid #dbe3ee;
+    border-radius: .55rem;
+}
+
+.admin-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+    padding: .65rem .75rem;
+    border-bottom: 1px solid #dbe3ee;
+    text-align: left;
+}
+
+.admin-table th {
+    background: #edf3f6;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-submit {
+    width: auto;
+    padding: .45rem .7rem;
+    white-space: nowrap;
+    font-size: .9rem;
+}
+
+.admin-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    gap: .65rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.admin-detail dt {
+    font-weight: 600;
+}
+
+.admin-detail dd {
+    margin: 0;
+}
+
+.auth-page {
+    background: #eaf1f3;
+}
+
+.auth-panel {
+    width: min(100% - 2rem, 76rem);
+    border-color: #c9dade;
+    box-shadow: 0 .45rem 1.65rem #143b4210;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid #dbe3ee;
+}
+
+.admin-brand {
+    margin: 0 0 .25rem;
+    color: #1e40af;
+    font-weight: 650;
+    font-size: .85rem;
+}
+
+.admin-header h1 {
+    margin: 0 0 .25rem;
+}
+
+.admin-account {
+    margin: 0;
+    color: #475569;
+}
+
+.admin-links {
+    gap: .3rem;
+}
+
+.admin-links a {
+    padding: .5rem .7rem;
+    border-radius: .45rem;
+    text-decoration: none;
+}
+
+.admin-links a:hover,
+.admin-links [aria-current] {
+    background: #e0e7ff;
+}
+
+.admin-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .85rem;
+    align-items: end;
+    padding: 1rem;
+    border: 1px solid #dbe3ee;
+    border-radius: .65rem;
+    background: #f1f5f9;
+}
+
+.admin-filters .auth-field {
+    margin: 0;
+}
+
+.admin-filter-actions,
+.admin-card-actions,
+.admin-card-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+}
+
+.admin-filter-actions a,
+.admin-card-actions a {
+    color: #1e40af;
+}
+
+.admin-filters .admin-submit {
+    min-height: 2.55rem;
+}
+
+.admin-count,
+.admin-empty {
+    margin: 1.1rem 0 .7rem;
+    color: #475569;
+}
+
+.admin-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+    gap: .85rem;
+}
+
+.admin-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px solid #dbe3ee;
+    border-radius: .65rem;
+    box-shadow: 0 .2rem .65rem #193b4310;
+    overflow-wrap: anywhere;
+}
+
+.admin-card-heading,
+.admin-card-actions {
+    justify-content: space-between;
+}
+
+.admin-card-heading h2 {
+    margin: 0;
+    font-size: 1.12rem;
+}
+
+.admin-card dl {
+    display: grid;
+    grid-template-columns: minmax(0, 10.1rem) minmax(0, 1fr);
+    gap: .45rem .7rem;
+    margin: .85rem 0;
+}
+
+.admin-card dt {
+    color: #475569;
+}
+
+.admin-card dd {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.admin-card-actions {
+    margin-top: auto;
+    border-top: 1px solid #e2e8f0;
+    padding-top: .75rem;
+}
+
+.admin-success {
+    padding: .6rem .8rem;
+    border-radius: .45rem;
+    background: #e9f5ed;
+}
+
+@media (max-width: 29rem) {
+    .admin-card dl {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-card dd + dt {
+        margin-top: .25rem;
+    }
+}

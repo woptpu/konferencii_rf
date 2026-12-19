@@ -1,0 +1,191 @@
+.auth-submit,
+.site-header a,
+.site-header button,
+.admin-links a {
+    transition: background-color .24s ease, box-shadow .24s ease, color .24s ease, transform .2s ease;
+}
+
+.auth-submit:hover {
+    box-shadow: 0 .22rem .65rem #1e3a8a32;
+    transform: scale(1.03);
+}
+
+.auth-submit:active {
+    transform: translateY(0);
+}
+
+.auth-panel a:hover,
+.site-header a:hover {
+    text-underline-offset: .22em;
+}
+
+.auth-field input,
+.auth-field select,
+.auth-field textarea {
+    transition: border-color .24s ease, box-shadow .24s ease;
+}
+
+.auth-field :is(input, select, textarea):focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 .18rem #2563eb2e;
+}
+
+.auth-field [aria-invalid="true"]:focus {
+    border-color: #af1c23;
+    box-shadow: 0 0 0 .18rem #af1c2329;
+}
+
+.is-submitting {
+    cursor: wait;
+}
+
+.is-submitting .submit-spinner {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 1em;
+    height: 1em;
+    margin-inline-end: .4em;
+    vertical-align: -.1em;
+    border: .13em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.site-toast {
+    position: fixed;
+    z-index: 20;
+    right: 1rem;
+    bottom: 1rem;
+    box-sizing: border-box;
+    width: min(28rem, calc(100% - 2rem));
+    padding: .9rem 1rem;
+    border: 1px solid;
+    border-radius: .55rem;
+    box-shadow: 0 .4rem 1.1rem #12272c23;
+    pointer-events: none;
+    animation: toast-in .25s ease both, toast-out .24s ease 5s forwards;
+}
+
+.site-toast--success {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    border-color: #acd8bd;
+    background: #e8f7ed;
+    color: #165435;
+}
+
+.toast-check {
+    flex: none;
+    width: .5rem;
+    height: .85rem;
+    border: solid #16a34a;
+    border-width: 0 .16rem .16rem 0;
+    transform: rotate(45deg);
+    animation: check-in .28s ease both;
+}
+
+@keyframes check-in {
+    from { opacity: 0; transform: rotate(45deg) scale(.5); }
+}
+
+.site-toast--error {
+    border-color: #e7b0b4;
+    background: #fff2f3;
+    color: #921725;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateX(.85rem); }
+}
+
+@keyframes toast-out {
+    to { opacity: 0; visibility: hidden; transform: translateX(.5rem); }
+}
+
+.booking-details {
+    margin-top: .8rem;
+    border-top: 1px solid #dbe3ee;
+}
+
+.booking-details summary {
+    padding-block: .6rem;
+    color: #1e40af;
+    cursor: pointer;
+}
+
+.booking-details .details-body {
+    margin: 0 0 .65rem;
+}
+
+.booking-details::details-content {
+    max-height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: max-height .26s ease, opacity .24s ease, content-visibility .26s allow-discrete;
+}
+
+.booking-details[open]::details-content {
+    max-height: 16rem;
+    opacity: 1;
+}
+
+.badge--assigned.badge--changed {
+    --previous-badge-bg: #fef3c7;
+}
+
+.badge--completed.badge--changed {
+    --previous-badge-bg: #dbeafe;
+}
+
+.badge--changed {
+    animation: badge-change .4s ease both;
+}
+
+@keyframes badge-change {
+    from { background-color: var(--previous-badge-bg, #f1f5f9); }
+}
+
+.site-photo-card,
+.booking-card,
+.admin-card {
+    animation: fadeInUp .3s ease both;
+}
+
+:is(.site-photo-card, .booking-card, .admin-card):nth-child(2) { animation-delay: .04s; }
+:is(.site-photo-card, .booking-card, .admin-card):nth-child(3) { animation-delay: .08s; }
+:is(.site-photo-card, .booking-card, .admin-card):nth-child(4) { animation-delay: .12s; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(.5rem); }
+}
+
+@keyframes toast-hide {
+    to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-submit, .site-header a, .site-header button, .admin-links a,
+    .auth-field input, .auth-field select, .auth-field textarea,
+    .booking-details::details-content {
+        transition: none;
+    }
+
+    .auth-submit:hover, .auth-submit:active {
+        transform: none;
+    }
+
+    .badge--changed, .is-submitting .submit-spinner, .toast-check,
+    .site-photo-card, .booking-card, .admin-card {
+        animation: none;
+    }
+
+    .site-toast {
+        animation: toast-hide .01s linear 5s forwards;
+    }
+}

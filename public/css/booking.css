@@ -1,0 +1,23 @@
+.booking-submit {
+    transition: background-color .25s, box-shadow .25s, transform .12s;
+}
+
+.booking-submit:hover {
+    background-color: #1e3a8a;
+    box-shadow: 0 .3rem .7rem rgba(12, 72, 83, .25);
+}
+
+.booking-submit:active {
+    transform: scale(.98);
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .booking-submit {
+        transition: none;
+    }
+
+    .booking-submit:active {
+        transform: none;
+    }
+}
